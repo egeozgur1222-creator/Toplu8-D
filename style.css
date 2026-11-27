@@ -1,68 +1,110 @@
 /* ====================================================
+   0. RESPONSIVE & MOBILE FIRST BASELINE
+   ==================================================== */
+@viewport {
+    width: device-width;
+    zoom: 1.0;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ====================================================
    1. GENEL TASARIM VE RENK DEĞİŞKENLERİ
    ==================================================== */
+:root {
+    /* Cyber Neon Color Palette */
+    --neon-purple: #a855f7;
+    --neon-purple-glow: rgba(168, 85, 247, 0.4);
+    --neon-cyan: #06b6d4;
+    --neon-cyan-glow: rgba(6, 182, 212, 0.4);
+    --neon-pink: #f472b6;
+    --neon-pink-glow: rgba(244, 114, 182, 0.4);
+    --neem-green: #22c55e;
+    --neem-green-glow: rgba(34, 197, 94, 0.4);
+    --deep-black: #090514;
+    --card-bg: rgba(0, 0, 0, 0.6);
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --border-subtle: rgba(168, 85, 247, 0.3);
+    
+    /* Screen-specific accents */
+    --student-accent: var(--neon-cyan);
+    --teacher-accent: var(--neon-purple);
+}
+
+/* Reset & Base */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
 }
 
 body {
-    background-color: #090514;
-    color: #f1f5f9;
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--deep-black);
+    color: var(--text-primary);
     min-height: 100vh;
     overflow-x: hidden;
     position: relative;
 }
 
-/* Arka Plan Glow Efekti */
+/* ====================================================
+   2. ARKA PLAN & FON Efekti
+   ==================================================== */
 .bg-glow {
     position: fixed;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, rgba(56, 189, 248, 0.08) 50%, rgba(0, 0, 0, 0) 70%);
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 30% 20%, var(--neon-purple-glow) 0%, transparent 50%),
+        radial-gradient(circle at 70% 80%, var(--neon-cyan-glow) 0%, transparent 50%),
+        radial-gradient(circle at 90% 50%, var(--neon-pink-glow) 0%, transparent 50%),
+        radial-gradient(circle at 20% 80%, var(--neem-green-glow) 0%, transparent 50%),
+        #090514;
     z-index: -1;
     pointer-events: none;
 }
 
-/* ====================================================
-   2. İNTRO & GÖSTERMELİK TARAMA EKRANI STİLLERİ
-   ==================================================== */
-.intro-screen {
+body::before {
+    content: '';
     position: fixed;
     top: 0;
     left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: #05020a;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
-    opacity: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(168, 85, 247, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 85, 247, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: -1;
     pointer-events: none;
-    transition: opacity 0.6s ease;
+    opacity: 0.5;
 }
 
-.intro-screen.active {
-    opacity: 1;
-    pointer-events: all;
-}
-
+/* ====================================================
+   3. CYBER GRİD & OVERLAY EFEKTLERİ
+   ==================================================== */
 .cyber-grid {
     position: absolute;
     width: 200%;
     height: 200%;
-    background-image: linear-gradient(rgba(168, 85, 247, 0.1) 1px, transparent 1px),
-                      linear-gradient(90deg, rgba(168, 85, 247, 0.1) 1px, transparent 1px);
+    background-image: 
+        linear-gradient(rgba(168, 85, 247, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 85, 247, 0.08) 1px, transparent 1px);
     background-size: 40px 40px;
-    transform: perspective(500px) rotateX(60deg);
-    bottom: -50%;
-    animation: gridMove 20s linear infinite;
+    transform: perspective(500px) rotateX(60deg) translateY(0);
+    animation: gridMove 30s linear infinite;
+    top: 0;
+    left: 0;
 }
 
 @keyframes gridMove {
@@ -70,1118 +112,348 @@ body {
     100% { transform: perspective(500px) rotateX(60deg) translateY(40px); }
 }
 
-.intro-content {
+/* Glitch effect */
+.glitch-text {
     position: relative;
-    z-index: 2;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 20px;
+    display: inline-block;
 }
 
-.cyber-badge {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.75rem;
-    color: #38bdf8;
-    border: 1px solid #38bdf8;
-    padding: 4px 12px;
-    border-radius: 20px;
-    letter-spacing: 2px;
-    margin-bottom: 1rem;
-    box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
-}
-
-.glow-title {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 3.5rem;
-    font-weight: 900;
-    color: #fff;
-    text-shadow: 0 0 20px #e879f9, 0 0 40px #a855f7;
-    letter-spacing: 4px;
-}
-
-.glow-subtitle {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 1.2rem;
-    color: #a78bfa;
-    letter-spacing: 6px;
-    margin-bottom: 1.5rem;
-}
-
-.hud-lines {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+.glitch-text::before,
+.glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
-    max-width: 300px;
-    margin-bottom: 1.5rem;
-}
-
-.hud-line {
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, #a855f7, transparent);
-}
-
-.hud-dot {
-    width: 6px;
-    height: 6px;
-    background: #38bdf8;
-    border-radius: 50%;
-    box-shadow: 0 0 8px #38bdf8;
-}
-
-.cyber-loader-container {
-    width: 100%;
-    max-width: 400px;
-    height: 8px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(168, 85, 247, 0.4);
-    border-radius: 10px;
-    overflow: hidden;
-    margin-bottom: 1rem;
-    padding: 1px;
-}
-
-.cyber-loader-bar {
-    width: 0%;
     height: 100%;
-    background: linear-gradient(90deg, #a855f7, #38bdf8);
-    border-radius: 8px;
-    box-shadow: 0 0 12px #38bdf8;
-    transition: width 0.1s linear;
+    opacity: 0.8;
 }
 
-.scan-items-container {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin: 1rem 0;
-    text-align: left;
-    width: 100%;
-    max-width: 440px;
-    background: rgba(0, 0, 0, 0.4);
-    padding: 15px;
-    border-radius: 12px;
-    border: 1px solid rgba(56, 189, 248, 0.2);
+.glitch-text::before {
+    clip-path: inset(50% 0 50% 0);
+    left: 2px;
+    text-shadow: 0 0 10px var(--neon-purple);
+    animation: glitchBefore 2.5s infinite linear alternate-reverse;
 }
 
-.scan-item {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.8rem;
-    color: #94a3b8;
-    letter-spacing: 1px;
-    transition: all 0.3s ease;
+.glitch-text::after {
+    clip-path: inset(50% 0 50% 0);
+    left: -2px;
+    text-shadow: 0 0 10px var(--neon-cyan);
+    animation: glitchAfter 2.5s infinite linear alternate-reverse;
 }
 
-.scan-item span {
-    color: #38bdf8;
-    font-weight: bold;
+@keyframes glitchBefore {
+    0% { left: 2px; top: 0; }
+    20% { left: -2px; top: 0px; }
+    40% { left: 2px; top: -1px; }
+    60% { left: -1px; top: 0; }
+    80% { left: 2px; top: 0px; }
+    100% { left: -2px; top: 0; }
 }
 
-.scan-item.done {
-    color: #4ade80;
-    text-shadow: 0 0 8px rgba(74, 222, 128, 0.5);
-}
-
-.scan-item.done span {
-    color: #22c55e;
-}
-
-.cyber-status-text {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.85rem;
-    color: #38bdf8;
-    letter-spacing: 1px;
+@keyframes glitchAfter {
+    0% { left: -2px; top: 0; }
+    20% { left: 2px; top: 1px; }
+    40% { left: -2px; top: 0; }
+    60% { left: 1px; top: -1px; }
+    80% { left: -2px; top: 0; }
+    100% { left: 2px; top: 0; }
 }
 
 /* ====================================================
-   3. ULTRA HAVALI 3D HYPER-CYBERPUNK PIN EKRANI
+   4. GÖSTERMELİK EKRANLAR (INTRO & PIN)
    ==================================================== */
-#pin-screen {
+.intro-screen {
     position: fixed;
     top: 0;
     left: 0;
     width: 100vw;
     height: 100vh;
-    display: none;
+    background: var(--deep-black);
+    display: flex;
     justify-content: center;
     align-items: center;
-    background: radial-gradient(circle at center, #0d061f 0%, #030008 100%);
-    overflow: hidden;
-    perspective: 1000px;
-    z-index: 999;
+    z-index: 1000;
+    opacity: 1;
+    pointer-events: all;
+    transition: opacity 0.8s ease forwards;
 }
 
-#pin-screen.active {
-    display: flex;
+.intro-screen.hidden {
+    opacity: 0;
+    pointer-events: none;
 }
 
-.welcome-box {
-    background: rgba(13, 10, 26, 0.85);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(168, 85, 247, 0.3);
-    border-radius: 24px;
-    padding: 2.5rem 2rem;
-    box-shadow: 0 0 40px rgba(168, 85, 247, 0.2);
+.intro-screen.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.cyber-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
-    max-width: 420px;
+    height: 100%;
+    background: 
+        linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.cyber-scanline {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+    animation: scanLine 2s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes scanLine {
+    0% { top: -2px; }
+    100% { top: 100vh; }
+}
+
+/* ====================================================
+   5. WELCOME VAULT CARD
+   ==================================================== */
+.welcome-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    padding: 3rem;
     text-align: center;
-    margin: auto;
-}
-
-.cyber-vault-card {
     position: relative;
-    border: 1px solid rgba(168, 85, 247, 0.4) !important;
-    box-shadow: 0 0 50px rgba(168, 85, 247, 0.25),
-                0 0 100px rgba(56, 189, 248, 0.15),
-                inset 0 0 30px rgba(168, 85, 247, 0.1) !important;
-    transition: transform 0.15s ease-out, box-shadow 0.3s ease;
-    transform-style: preserve-3d;
-    animation: vaultFloat 6s ease-in-out infinite alternate;
+    backdrop-filter: blur(10px);
+    width: 90%;
+    max-width: 420px;
+    animation: vaultEnter 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-@keyframes vaultFloat {
-    0% { transform: translateY(0px) rotateX(0deg); }
-    100% { transform: translateY(-10px) rotateX(2deg); }
+@keyframes vaultEnter {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 .vault-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 1rem;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.7rem;
-    letter-spacing: 1.5px;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-subtle);
 }
 
 .vault-badge-live {
-    color: #38bdf8;
-    text-shadow: 0 0 10px #38bdf8;
-    animation: blinkGlow 1.5s infinite alternate;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--neem-green);
+    font-weight: 600;
+}
+
+.vault-badge-live::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--neem-green);
+    border-radius: 50%;
+    animation: pulseLive 2s infinite;
+}
+
+@keyframes pulseLive {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
 }
 
 .vault-badge-id {
-    color: #a78bfa;
-    opacity: 0.7;
-}
-
-@keyframes blinkGlow {
-    from { opacity: 0.4; }
-    to { opacity: 1; text-shadow: 0 0 15px #38bdf8; }
-}
-
-.cyber-glitch, .welcome-text {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 2.2rem;
-    font-weight: 900;
-    color: #fff;
-    text-shadow: 0 0 20px #e879f9, 0 0 40px #a855f7;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
     letter-spacing: 2px;
 }
 
-.cyber-sub, .subtitle {
+.welcome-text {
     font-family: 'Orbitron', sans-serif;
-    font-size: 0.75rem;
-    color: #38bdf8;
-    letter-spacing: 1.2px;
-    margin-bottom: 1.5rem;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    letter-spacing: 6px;
+    position: relative;
 }
 
+.welcome-text::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--neon-purple), var(--neon-cyan));
+    border-radius: 2px;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+    letter-spacing: 4px;
+}
+
+/* ====================================================
+   6. ROLE SELECTOR
+   ==================================================== */
 .role-selector {
     display: flex;
-    gap: 10px;
-    background: rgba(0, 0, 0, 0.5);
-    padding: 6px;
-    border-radius: 16px;
-    border: 1px solid rgba(168, 85, 247, 0.3);
-    margin-bottom: 1.5rem;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem 0;
+    flex-wrap: wrap;
 }
 
 .role-btn {
-    flex: 1;
-    padding: 10px;
-    border: none;
-    border-radius: 12px;
     background: transparent;
-    color: #94a3b8;
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    padding: 0.8rem 1.5rem;
     font-family: 'Orbitron', sans-serif;
     font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 2px;
     cursor: pointer;
+    border-radius: 25px;
     transition: all 0.3s ease;
+    min-width: 120px;
+}
+
+.role-btn:hover {
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px var(--neon-cyan-glow);
 }
 
 .role-btn.active {
-    background: linear-gradient(135deg, #a855f7, #38bdf8);
-    box-shadow: 0 0 25px rgba(168, 85, 247, 0.6);
-    color: #fff;
-    font-weight: bold;
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+    color: #090514;
+    box-shadow: 0 0 25px var(--neon-cyan-glow);
 }
 
-.pin-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.2rem;
-}
-
+/* ====================================================
+   7. PIN DISPLAY & KEYPAD
+   ==================================================== */
 .pin-display {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    padding: 1rem;
+    margin: 1rem 0;
+    min-height: 40px;
     display: flex;
-    gap: 15px;
-    background: rgba(5, 3, 15, 0.8);
-    border: 1px solid rgba(56, 189, 248, 0.4);
-    border-radius: 16px;
-    padding: 15px 25px;
-    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8);
+    align-items: center;
+    justify-content: center;
 }
 
 .pin-display .dot {
-    width: 16px;
-    height: 16px;
-    border: 2px solid #a78bfa;
+    width: 12px;
+    height: 12px;
+    margin: 0 3px;
+    background: rgba(255, 255, 255, 0.2);
     border-radius: 50%;
-    background: transparent;
-    transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: background 0.2s;
 }
 
-.pin-display .dot.filled {
-    background: #38bdf8;
-    border-color: #38bdf8;
-    box-shadow: 0 0 20px #38bdf8, 0 0 35px #38bdf8;
-    transform: scale(1.25);
+.pin-display .dot.active {
+    background: var(--neon-cyan);
+    box-shadow: 0 0 8px var(--neon-cyan);
 }
 
 .keypad {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    width: 100%;
-    max-width: 280px;
-}
-
-.keypad button {
-    height: 55px;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 1.25rem;
-    font-weight: 700;
-    background: rgba(20, 15, 40, 0.6);
-    color: #f1f5f9;
-    border: 1px solid rgba(168, 85, 247, 0.25);
-    border-radius: 14px;
-    cursor: pointer;
-    transition: all 0.15s ease;
-}
-
-.keypad button:hover {
-    background: rgba(168, 85, 247, 0.3);
-    border-color: #e879f9;
-    box-shadow: 0 0 20px rgba(232, 121, 249, 0.5);
-    transform: translateY(-3px) scale(1.05);
-}
-
-.clear-btn {
-    color: #fca5a5 !important;
-    border-color: rgba(239, 68, 68, 0.4) !important;
-}
-
-.clear-btn:hover {
-    background: rgba(239, 68, 68, 0.3) !important;
-    box-shadow: 0 0 20px rgba(239, 68, 68, 0.6) !important;
-}
-
-.cyber-go {
-    background: linear-gradient(135deg, #22c55e, #10b981) !important;
-    color: #fff !important;
-    font-size: 0.9rem !important;
-    box-shadow: 0 0 20px rgba(34, 197, 94, 0.5) !important;
-}
-
-.error-text {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.85rem;
-    color: #ef4444;
-    text-shadow: 0 0 12px rgba(239, 68, 68, 0.8);
-    margin-top: 15px;
-    min-height: 20px;
-}
-
-/* ====================================================
-   3.5 KULLANICI ADI & ŞİFRE (GİRİŞ/KAYIT) STİLLERİ
-   ==================================================== */
-#auth-screen {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    display: none;
-    justify-content: center;
-    align-items: center;
-    z-index: 998;
-}
-
-#auth-screen.active {
-    display: flex;
-}
-
-.auth-input {
-    width: 100%;
-    padding: 12px 16px;
-    margin-bottom: 12px;
-    border-radius: 12px;
-    border: 1px solid rgba(168, 85, 247, 0.3);
-    background: rgba(0, 0, 0, 0.4);
-    color: #fff;
-    font-size: 0.95rem;
-    outline: none;
-    transition: all 0.3s ease;
-}
-
-.auth-input:focus {
-    border-color: #38bdf8;
-    box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
-}
-
-.auth-submit-btn {
-    width: 100%;
-    padding: 12px;
-    border: none;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #a855f7, #38bdf8);
-    color: #fff;
-    font-weight: bold;
-    font-size: 1rem;
-    cursor: pointer;
-    box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
-    transition: all 0.3s ease;
-    margin-top: 6px;
-}
-
-.auth-submit-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 0 25px rgba(56, 189, 248, 0.6);
-}
-
-.remember-container {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    margin-bottom: 15px;
-}
-
-.remember-label {
-    font-size: 0.85rem;
-    color: #94a3b8;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-/* ====================================================
-   4. PORTAL EKRANLARI VE MASAÜSTÜ SIDEBAR DÜZENİ
-   ==================================================== */
-.portal-screen {
-    display: none;
-    width: 100vw;
-    height: 100vh;
-}
-
-.portal-screen.active {
-    display: flex;
-}
-
-/* Masaüstü Sol Menü (BİLGİSAYAR) */
-.sidebar {
-    width: 280px;
-    min-width: 280px;
-    background: rgba(13, 10, 26, 0.8);
-    backdrop-filter: blur(20px);
-    border-right: 1px solid rgba(168, 85, 247, 0.2);
-    padding: 2rem 1.2rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    height: 100vh;
-    overflow-y: auto;
-}
-
-.sidebar h2 {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 1.3rem;
-    color: #e879f9;
-    margin-bottom: 0.5rem;
-    text-shadow: 0 0 10px rgba(232, 121, 249, 0.3);
-}
-
-.sidebar ul {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    gap: 0.5rem;
     margin-top: 1rem;
 }
 
-.sidebar li {
-    padding: 12px 16px;
-    border-radius: 12px;
-    color: #94a3b8;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    border: 1px solid transparent;
-}
-
-.sidebar li:hover {
-    background: rgba(168, 85, 247, 0.15);
-    color: #f1f5f9;
-    transform: translateX(4px);
-}
-
-.sidebar li.active {
-    background: linear-gradient(135deg, rgba(168, 85, 247, 0.3), rgba(56, 189, 248, 0.2));
-    border: 1px solid rgba(168, 85, 247, 0.5);
-    color: #fff;
-    font-weight: 600;
-    box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
-}
-
-.announcements-section {
-    margin-top: 1.5rem;
-    background: rgba(0, 0, 0, 0.3);
-    padding: 12px;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.announcements-section h3 {
-    font-size: 0.9rem;
-    color: #38bdf8;
-    margin-bottom: 8px;
-}
-
-.logout-btn {
-    width: 100%;
-    padding: 12px;
-    margin-top: 15px;
-    background: rgba(239, 68, 68, 0.15);
-    border: 1px solid rgba(239, 68, 68, 0.4);
-    color: #fca5a5;
-    border-radius: 12px;
-    cursor: pointer;
-    font-weight: 600;
-    transition: all 0.3s ease;
-}
-
-.logout-btn:hover {
-    background: rgba(239, 68, 68, 0.3);
-    box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
-}
-
-/* Masaüstü Ana İçerik Alanı */
-.content-area {
-    flex: 1;
-    padding: 2.5rem;
-    overflow-y: auto;
-    height: 100vh;
-}
-
-.top-profile-bar {
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: 2rem;
-}
-
-.profile-widget {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: rgba(13, 10, 26, 0.6);
-    padding: 8px 16px;
-    border-radius: 30px;
-    border: 1px solid rgba(168, 85, 247, 0.3);
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.profile-widget:hover {
-    box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
-    transform: translateY(-2px);
-}
-
-.profile-widget img {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid #a855f7;
-}
-
-/* Kategori Bölümleri */
-.category-content {
-    display: none;
-    animation: fadeIn 0.4s ease;
-}
-
-.category-content.active {
-    display: block;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.photo-card {
-    background: rgba(13, 10, 26, 0.6);
-    border: 1px solid rgba(168, 85, 247, 0.2);
-    border-radius: 20px;
-    padding: 1.5rem;
-    margin-bottom: 1.5rem;
-    backdrop-filter: blur(10px);
-}
-
-/* Geri Sayım Kutusu */
-.countdown-container {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-
-.countdown-box {
-    background: rgba(0, 0, 0, 0.5);
-    border: 1px solid rgba(168, 85, 247, 0.4);
-    padding: 15px 20px;
-    border-radius: 16px;
-    min-width: 85px;
-}
-
-.countdown-box span {
+.keypad button {
+    background: rgba(168, 85, 247, 0.2);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    padding: 0.8rem;
     font-family: 'Orbitron', sans-serif;
-    font-size: 2rem;
-    font-weight: bold;
-    color: #e879f9;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(5px);
 }
 
-.countdown-box p {
-    font-size: 0.75rem;
-    color: #94a3b8;
-    margin-top: 4px;
+.keypad button:hover:not(.disabled):not(.action-btn) {
+    background: rgba(168, 85, 247, 0.4);
+    border-color: var(--neon-purple);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px var(--neon-purple-glow);
+}
+
+.keypad button.action-btn {
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
+    color: #090514;
+    font-weight: 700;
+    border: none;
+}
+
+.keypad button.action-btn:hover {
+    box-shadow: 0 0 20px var(--neon-purple-glow);
+    transform: translateY(-1px);
+}
+
+.keypad button.clear-btn {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: #f87171;
+    color: #fca5a5;
+}
+
+.keypad button.clear-btn:hover {
+    background: #f87171;
+    color: #090514;
+}
+
+.keypad button.cyber-go {
+    background: linear-gradient(135deg, var(--neem-green), #16a34a);
+    color: #090514;
+    grid-column: span 3;
+    font-size: 1.1rem;
+}
+
+.keypad button.cyber-go:hover {
+    box-shadow: 0 0 25px var(--neem-green-glow);
 }
 
 /* ====================================================
-   5. SOHBET (CHAT) ALANI STİLLERİ
+   8. ERROR MESSAGE
    ==================================================== */
-.chat-container {
-    background: rgba(13, 10, 26, 0.7);
-    border: 1px solid rgba(168, 85, 247, 0.3);
-    border-radius: 20px;
-    padding: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.chat-messages-box {
-    height: 420px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding-right: 10px;
-}
-
-.chat-bubble {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 14px;
-    padding: 12px 16px;
-}
-
-.chat-bubble.admin-bubble {
-    background: rgba(168, 85, 247, 0.12);
-    border: 1px solid rgba(168, 85, 247, 0.4);
-}
-
-.chat-bubble-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 6px;
-}
-
-.chat-user-info {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-}
-
-.chat-avatar-mini {
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    object-fit: cover;
-}
-
-.admin-avatar {
-    border: 2px solid #e879f9;
-    box-shadow: 0 0 8px #e879f9;
-}
-
-.chat-author {
-    font-weight: 600;
-    font-size: 0.9rem;
-    color: #f1f5f9;
-}
-
-.admin-chat-badge {
-    font-size: 0.68rem;
-    background: linear-gradient(135deg, #a855f7, #e879f9);
-    color: white;
-    padding: 2px 8px;
-    border-radius: 10px;
-    font-weight: bold;
-}
-
-.chat-time {
-    font-size: 0.75rem;
-    color: #64748b;
-    margin-right: 8px;
-}
-
-.chat-delete-btn {
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    font-size: 0.8rem;
-    opacity: 0.6;
-    transition: opacity 0.2s;
-}
-
-.chat-delete-btn:hover {
-    opacity: 1;
-}
-
-.chat-text {
-    font-size: 0.92rem;
-    color: #cbd5e1;
-    line-height: 1.4;
-    word-break: break-word;
-}
-
-.chat-input-area {
-    display: flex;
-    gap: 10px;
-}
-
-.chat-input-area input {
-    padding: 12px 16px;
-    border-radius: 12px;
-    border: 1px solid rgba(168, 85, 247, 0.3);
-    background: rgba(0, 0, 0, 0.4);
-    color: white;
-    font-size: 0.95rem;
-}
-
-.chat-send-btn {
-    padding: 12px 24px;
-    background: linear-gradient(135deg, #a855f7, #38bdf8);
-    border: none;
-    color: white;
-    font-weight: bold;
-    border-radius: 12px;
-    cursor: pointer;
-    box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
-    transition: transform 0.2s;
-}
-
-.chat-send-btn:hover {
-    transform: scale(1.03);
-}
-
-/* Modal Overlay */
-.modal-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(0, 0, 0, 0.8);
-    backdrop-filter: blur(10px);
-    display: none;
-    justify-content: center;
-    align-items: center;
-    z-index: 2000;
-}
-
-.modal-overlay.active {
-    display: flex;
-}
-
-.file-upload-btn {
-    display: inline-block;
-    padding: 8px 16px;
-    background: rgba(56, 189, 248, 0.15);
-    border: 1px solid #38bdf8;
-    color: #38bdf8;
-    border-radius: 12px;
-    cursor: pointer;
+.error-text {
+    color: #f87171;
+    margin-top: 1rem;
     font-size: 0.85rem;
-    font-weight: 600;
+    letter-spacing: 1px;
+    animation: shake 0.4s ease;
 }
 
-.profile-preview-container {
-    margin-bottom: 12px;
-}
-
-.profile-preview-container img {
-    width: 90px;
-    height: 90px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid #a855f7;
-    box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
-}
-
-/* ====================================================
-   6. HAREKETLİ KEDİ STİLİ
-   ==================================================== */
-.pet-cat {
-    position: fixed;
-    width: 40px;
-    height: 40px;
-    pointer-events: none;
-    z-index: 9999;
-    transition: transform 0.1s ease;
-}
-
-.pet-cat.flip {
-    transform: scaleX(-1);
-}
-
-.cat-body {
-    width: 100%;
-    height: 100%;
-    background: #a855f7;
-    border-radius: 50%;
-    position: relative;
-    box-shadow: 0 0 15px #a855f7;
-}
-
-.cat-ears::before, .cat-ears::after {
-    content: '';
-    position: absolute;
-    top: -6px;
-    width: 0;
-    height: 0;
-    border-left: 6px solid transparent;
-    border-right: 6px solid transparent;
-    border-bottom: 10px solid #a855f7;
-}
-
-.cat-ears::before { left: 4px; }
-.cat-ears::after { right: 4px; }
-
-.cat-eyes::before, .cat-eyes::after {
-    content: '';
-    position: absolute;
-    top: 12px;
-    width: 6px;
-    height: 6px;
-    background: #38bdf8;
-    border-radius: 50%;
-    box-shadow: 0 0 6px #38bdf8;
-}
-
-.cat-eyes::before { left: 8px; }
-.cat-eyes::after { right: 8px; }
-
-/* ====================================================
-   7. SADECE TELEFONLAR (MOBİL) İÇİN UYUMLU ŞERİT MENÜ
-   (Giriş ekranlarına veya Masaüstüne ASLA Dokunmaz)
-   ==================================================== */
-@media screen and (max-width: 768px) {
-    /* Sadece Portal İçerisindeki Dikey Düzeni Değiştir */
-    #student-portal.active, #teacher-portal.active {
-        flex-direction: column !important;
-        height: 100vh !important;
-        overflow-y: auto !important;
-    }
-
-    /* Sol Menüyü Üstte İnce Yatay Bir Bara Çevir */
-    #student-portal .sidebar, #teacher-portal .sidebar {
-        width: 100% !important;
-        min-width: 100% !important;
-        max-width: 100% !important;
-        height: auto !important;
-        padding: 8px 10px !important;
-        margin: 0 !important;
-        border-right: none !important;
-        border-bottom: 1px solid rgba(168, 85, 247, 0.4) !important;
-        background: rgba(13, 10, 26, 0.95) !important;
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 4px !important;
-        position: sticky !important;
-        top: 0 !important;
-        z-index: 100 !important;
-    }
-
-    .sidebar h2 {
-        font-size: 0.9rem !important;
-        margin-bottom: 2px !important;
-    }
-
-    #user-profile-tag {
-        font-size: 0.7rem !important;
-        margin-bottom: 4px !important;
-    }
-
-    /* Menü Butonlarını YAN YANA YATAY KAYDIRILABİLİR YAP */
-    .sidebar ul {
-        display: flex !important;
-        flex-direction: row !important;
-        overflow-x: auto !important;
-        white-space: nowrap !important;
-        gap: 6px !important;
-        padding: 4px 0 !important;
-        margin: 0 !important;
-        -webkit-overflow-scrolling: touch;
-    }
-
-    .sidebar li {
-        display: inline-flex !important;
-        align-items: center !important;
-        flex: 0 0 auto !important;
-        padding: 6px 12px !important;
-        font-size: 0.75rem !important;
-        border-radius: 8px !important;
-        margin: 0 !important;
-    }
-
-    .announcements-section, .logout-btn {
-        display: none !important;
-    }
-
-    /* İçerik Alanı Ekranı Kaplasın */
-    .content-area {
-        width: 100% !important;
-        flex: 1 !important;
-        padding: 12px 8px !important;
-        height: auto !important;
-        overflow: visible !important;
-    }
-
-    .top-profile-bar {
-        margin-bottom: 10px !important;
-    }
-
-    .photo-card {
-        padding: 0.8rem !important;
-        margin-bottom: 1rem !important;
-    }
-
-    .photo-card table {
-        display: block !important;
-        overflow-x: auto !important;
-        white-space: nowrap !important;
-        width: 100% !important;
-        font-size: 0.75rem !important;
-    }
-
-    .chat-messages-box {
-        height: 300px !important;
-    }
-
-    .chat-input-area {
-        flex-direction: column !important;
-        gap: 6px !important;
-    }
-
-    .chat-input-area input, .chat-send-btn {
-        width: 100% !important;
-    }
-}
-/* ====================================================
-   1. SİTE İÇİ NEON MOUSE DUMAN / PARÇACIK EFEKTİ
-   ==================================================== */
-.cursor-particle {
-    position: fixed;
-    pointer-events: none;
-    border-radius: 50%;
-    background: radial-gradient(circle, #e879f9 0%, #a855f7 60%, rgba(168, 85, 247, 0) 100%);
-    box-shadow: 0 0 10px #e879f9, 0 0 20px #a855f7;
-    z-index: 99999;
-    animation: smokeFade 0.7s ease-out forwards;
-}
-
-@keyframes smokeFade {
-    0% {
-        opacity: 0.9;
-        transform: translate(-50%, -50%) scale(1) rotate(0deg);
-    }
-    100% {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(3) rotate(45deg);
-        filter: blur(4px);
-    }
-}
-
-/* ====================================================
-   2. PIXEL ART MOR KEDİ (SADECE GİRİŞTE GÖRÜNÜR)
-   ==================================================== */
-.pet-cat {
-    position: fixed;
-    width: 36px;
-    height: 32px;
-    pointer-events: none;
-    z-index: 9999;
-    transition: transform 0.1s ease-out, opacity 0.5s ease;
-}
-
-/* Giriş ekranı dışındayken gizleme */
-.pet-cat.hidden {
-    display: none !important;
-}
-
-/* Kedi Gövdesi (Pixel Mor) */
-.cat-body {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    background: #a855f7;
-    border-radius: 6px;
-    border: 2px solid #3b0764;
-    box-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
-}
-
-/* Dik Kulaklar */
-.cat-ears::before,
-.cat-ears::after {
-    content: '';
-    position: absolute;
-    top: -8px;
-    width: 8px;
-    height: 8px;
-    background: #a855f7;
-    border: 2px solid #3b0764;
-    border-bottom: none;
-}
-.cat-ears::before { left: 2px; }
-.cat-ears::after { right: 2px; }
-
-/* Nokta Minik Gözler */
-.cat-eyes {
-    position: absolute;
-    top: 9px;
-    left: 7px;
-    width: 18px;
-    display: flex;
-    justify-content: space-between;
-}
-
-.cat-eyes::before,
-.cat-eyes::after {
-    content: '';
-    width: 2px;
-    height: 2px;
-    background: #1e1b4b;
-    border-radius: 50%;
-}
-
-/* Minik Pembe Burun */
-.cat-nose {
-    position: absolute;
-    top: 13px;
-    left: 14px;
-    width: 4px;
-    height: 2px;
-    background: #f472b6;
-}
-
-/* Bıyıklar */
-.cat-face::before,
-.cat-face::after {
-    content: '';
-    position: absolute;
-    top: 12px;
-    width: 5px;
-    height: 2px;
-    background: #3b0764;
-}
-.cat-face::before { left: -3px; }
-.cat-face::after { right: -3px; }
-
-/* Bacaklar */
-.cat-paws::before,
-.cat-paws::after {
-    content: '';
-    position: absolute;
-    bottom: -5px;
-    width: 6px;
-    height: 5px;
-    background: #7e22ce;
-    border: 2px solid #3b0764;
-}
-.cat-paws::before { left: 4px; }
-.cat-paws::after { right: 4px; }
-
-/* Kıvrık Kuyruk */
-.cat-tail {
-    position: absolute;
-    top: 4px;
-    right: -8px;
-    width: 8px;
-    height: 12px;
-    border-right: 3px solid #3b0764;
-    border-top: 3px solid #3b0764;
-    border-radius: 0 6px 0 0;
-}
-
-/* 🏃‍♂️ KOŞMA ANIMASYONU */
-.pet-cat.running {
-    animation: catRun 0.25s infinite alternate;
-}
-
-@keyframes catRun {
-    0% { transform: translateY(0) rotate(0deg); }
-    100% { transform: translateY(-4px) rotate(4deg); }
-}
-
-/* 💤 UYKU ANIMASYONU */
-.pet-cat.sleeping {
-    transform: scaleY(0.7) translateY(6px);
-}
-
-.pet-cat.sleeping .cat-eyes::before,
-.pet-cat.sleeping .cat-eyes::after {
-    height: 1px;
-    width: 3px;
-    border-radius: 0;
-    top: 1px;
-}
-
-.pet-cat.sleeping::after {
-    content: 'Zzz...';
-    position: absolute;
-    top: -18px;
-    right: -10px;
-    font-size: 11px;
-    font-weight: bold;
-    color: #e879f9;
-    font-family: monospace;
-    animation: zzzFloat 1.5s infinite;
-}
-
-@keyframes zzzFloat {
-    0% { opacity: 0.2; transform: translateY(0); }
-    100% { opacity: 1; transform: translateY(-8px); }
-}
-
-.pet-cat.flip {
-    transform: scaleX(-1);
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
 }

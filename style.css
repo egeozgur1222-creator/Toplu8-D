@@ -457,3 +457,309 @@ body::before {
     20%, 60% { transform: translateX(-8px); }
     40%, 80% { transform: translateX(8px); }
 }
+
+/* ====================================================
+   9. PORTAL SCREENS
+   ==================================================== */
+.portal-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: var(--deep-black);
+    display: flex;
+    z-index: 500;
+    overflow: hidden;
+}
+
+.portal-screen .active {
+    display: flex;
+}
+
+.portal-screen .inactive {
+    display: none;
+}
+
+/* ====================================================
+   10. SIDEBAR (Teacher)
+   ==================================================== */
+.teacher-sidebar {
+    width: 260px;
+    background: rgba(9, 5, 20, 0.95);
+    border-right: 1px solid var(--border-subtle);
+    padding: 2rem 1.5rem;
+    height: 100vh;
+    transition: transform 0.3s ease;
+    z-index: 100;
+}
+
+.teacher-sidebar h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 4px;
+}
+
+.teacher-sidebar ul {
+    list-style: none;
+}
+
+.teacher-sidebar ul li {
+    margin-bottom: 0.5rem;
+}
+
+.teacher-sidebar ul li.active {
+    border-left: 3px solid var(--neon-cyan);
+    padding-left: 12px;
+    background: rgba(168, 85, 247, 0.15);
+}
+
+.teacher-sidebar ul li a,
+.teacher-sidebar ul li button {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-secondary);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.teacher-sidebar ul li a:hover,
+.teacher-sidebar ul li button:hover {
+    color: var(--text-primary);
+    background: rgba(168, 85, 247, 0.15);
+    border-left: 3px solid var(--neon-purple);
+}
+
+.teacher-sidebar ul li.active a,
+.teacher-sidebar ul li.active button {
+    color: var(--text-primary);
+    background: rgba(168, 85, 247, 0.2);
+    border-left: 3px solid var(--neon-cyan);
+}
+
+/* ====================================================
+   11. ANNOUNCEMENTS
+   ==================================================== */
+.announcements-section {
+    margin-top: 2rem;
+}
+
+.announcements-section h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    color: var(--neon-pink);
+    letter-spacing: 2px;
+}
+
+.announcement-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.announcement-card:hover {
+    border-color: var(--neon-purple);
+    transform: translateX(5px);
+}
+
+.empty-msg {
+    color: var(--text-secondary);
+    text-align: center;
+    padding: 2rem;
+    font-style: italic;
+}
+
+/* ====================================================
+   12. MAIN CONTENT AREA
+   ==================================================== */
+.content-area {
+    flex: 1;
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+/* ====================================================
+   13. CATEGORY CONTENTS
+   ==================================================== */
+.category-content {
+    display: none;
+}
+
+.category-content.active {
+    display: block;
+}
+
+/* ====================================================
+   14. GALLERY / GRID LAYOUT
+   ==================================================== */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.photo-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.photo-card:hover {
+    border-color: var(--neon-cyan);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px var(--neon-cyan-glow);
+}
+
+.photo-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.photo-card p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+/* ====================================================
+   15. USER MANAGEMENT LIST
+   ==================================================== */
+.user-manage-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.user-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.user-item:hover {
+    border-color: var(--neon-purple);
+    transform: translateX(5px);
+}
+
+.user-item .user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.user-item .user-role {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.user-item .user-role.teacher { color: var(--neon-purple); }
+.user-item .user-role.student { color: var(--neon-cyan); }
+
+/* ====================================================
+   16. BUTTON STYLES
+   ==================================================== */
+.logout-btn {
+    width: 100%;
+    margin-top: 2rem;
+    padding: 1rem;
+    background: transparent;
+    border: 1px solid var(--text-secondary);
+    color: var(--text-secondary);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    letter-spacing: 2px;
+    margin-top: auto;
+}
+
+.logout-btn:hover {
+    border-color: #f87171;
+    color: #fca5a5;
+    background: rgba(239, 68, 68, 0.2);
+}
+
+/* ====================================================
+   17. RESPONSIVE DESIGN
+   ==================================================== */
+@media (max-width: 768px) {
+    .teacher-sidebar {
+        transform: translateX(-100%);
+    }
+    
+    .teacher-sidebar.open {
+        transform: translateX(0);
+    }
+    
+    .content-area {
+        margin-left: 0;
+    }
+    
+    .welcome-box {
+        margin: 0 1rem;
+    }
+    
+    .glow-title {
+        font-size: 2rem;
+    }
+    
+    .hud-lines {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .keypad {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .keypad button.cyber-go {
+        grid-column: span 2;
+    }
+    
+    .teacher-sidebar {
+        width: 200px;
+    }
+    
+    .teacher-sidebar ul li a,
+    .teacher-sidebar ul li button {
+        padding: 0.6rem 0.5rem;
+        font-size: 0.75rem;
+    }
+}
